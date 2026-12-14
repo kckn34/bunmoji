@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8ee">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Bunmoji • Sticker ve profil resmi oluştur</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span id="mark"></span>bunmoji</div>
+  <div class="actions">
+   <button data-act="language" id="lang" aria-label="Switch to English">EN</button>
+   <button class="help" data-act="help" aria-label="Nasıl kullanılır?"><i data-icon="help"></i><span>Nasıl kullanılır?</span></button>
+   <button class="help" data-act="info" aria-label="Proje hakkında"><i data-icon="info"></i><span>Proje hakkında</span></button>
+   <button class="help packs" data-act="packs" aria-label="Paketlerim"><i data-icon="packs"></i><span>Paketlerim</span></button>
+   <button class="favorites press" data-act="favorites" aria-label="Favorilerim"><i data-icon="heart"></i><span>Favorilerim</span><span id="count" hidden></span></button>
+  </div>
+</div></header>
+<div id="doodles" aria-hidden="true"></div>
+<main>
+ <section class="left" aria-label="Önizleme">
+  <div class="panel photo">
+   <div id="stage" class="checker">
+    <canvas id="preview" width="960" height="960" aria-label="Bunmoji önizlemesi"></canvas>
+    <button class="round" id="like" data-act="like" title="Favorilere ekle" aria-label="Favorilere ekle"><i data-icon="heart"></i></button>
+    <button class="round" id="expand" data-act="expand" title="Büyüt" aria-label="Büyüt"><i data-icon="expand"></i></button>
+   </div>
+   <div class="tools">
+    <button id="undo" data-act="undo" aria-label="Geri al" title="Geri al"><i data-icon="undo"></i></button>
+    <button id="redo" data-act="redo" aria-label="Yinele" title="Yinele"><i data-icon="redo"></i></button>
+    <span class="divider"></span>
+    <button data-act="reset" aria-label="Sıfırla" title="Sıfırla"><i data-icon="reset"></i></button>
+    <button class="shuffle press" data-act="shuffle"><i data-icon="dice"></i>Rastgele</button>
+   </div>
+  </div>
+  <div class="downloads">
+   <button class="press pink" data-act="save"><i data-icon="download"></i>İndir</button>
+   <button class="press green" data-act="sticker"><i data-icon="wa"></i>WhatsApp Sticker</button>
+  </div>
+ </section>
+ <section class="panel editor" aria-label="Bunmoji düzenleyici">
+   <h1>Tavşanını seç</h1>
+   <div id="characters"></div>
+   <nav id="tabs" aria-label="Düzenleme araçları"></nav>
+   <div id="options"></div>
+ </section>
+</main>
+<button id="miniPreview" data-act="expand" aria-label="Önizlemeyi büyüt" hidden><canvas class="checker" width="280" height="280"></canvas></button>
+<dialog id="dialog" aria-labelledby="modalTitle"><div id="modal"></div></dialog>
+<template id="help-tr">
+<p><b>1. Tavşanını seç.</b> One Bun ile tek tavşan hazırla. Two Buns ile yanına bir arkadaş ekle. Bun 1 ve Bun 2 düğmeleriyle ayrı ayrı düzenle.</p>
+<p><b>2. Tarzını oluştur.</b> Yüz sekmesinde Mimikler menüsünden tüy rengine geçebilirsin. Meyve seçince tüylerin yerini meyve dokusu alır. Üzerine şapka da takabilirsin. Kıyafetler menüsünde formaları, Başlıklar menüsünde gözlükleri bulabilirsin.</p>
+<p><b>3. Arka plan ve yazı ekle.</b> Kendi fotoğrafını kullanmak için en fazla 12 MB ve 25 MP boyutunda sabit JPEG, PNG veya WebP seç. Fotoğrafın ortası kare olarak kırpılır.</p>
+<p><b>4. Kaydet.</b> Kalp tasarımını bu tarayıcıya ekler. Profil resmi için İndir’e dokun. WhatsApp Sticker ile görseli kaydet ve sohbette Çıkartmalar → Oluştur menüsünden seç. Arka planı kaldırmak sana kalmış.</p>
+<p><b>5. Paket oluştur.</b> Paketlerim’de mimikleri ve favorilerini seçip paketine ad ver. Daha sonra seçtiklerini ayrı ayrı veya ZIP olarak indir. ZIP dosyasını önce açıp içindeki görselleri WhatsApp’ta kullan.</p>
+</template>
+<template id="help-en">
+<p><b>1. Pick your bun.</b> Use One Bun for a solo portrait or Two Buns to add a friend. Switch between Bun 1 and Bun 2 to edit them separately.</p>
+<p><b>2. Make it yours.</b> Open Expressions in Face to change fur color. Pick a fruit to replace the fur color with a fruit texture. Add a hat on top. Find jerseys in the Clothes menu and glasses under Headwear.</p>
+<p><b>3. Set the scene.</b> Add text or choose a still JPEG, PNG or WebP photo up to 12 MB and 25 MP. Photos are center-cropped to a square.</p>
+<p><b>4. Save.</b> Tap the heart to save in this browser. Use Download for a profile picture. Use WhatsApp Sticker to save your image, then choose Stickers → Create in a chat. Removing the background is optional.</p>
+<p><b>5. Make a pack.</b> In My packs, select expressions and favorites, name your pack and save. Download stickers separately or unzip the ZIP file to use the images in WhatsApp.</p>
+</template>
+<template id="info-tr">
+<p class="intro">Bunmoji eğlence için yapılmış, bağımsız, ücretsiz ve açık kaynak kodlu bir tavşan editörü. Üyelik, reklam veya ödeme yok.</p>
+<section><h3>Görseller ve haklar</h3><p>Tavşan ve manzaralar bu proje için yapay zekâyla üretildi. Mimikler, desenler ve aksesuarlar tarayıcıda çiziliyor. Formalar yalnızca renk ve desenlerden oluşuyor. Bunmoji’nin herhangi bir kulüp veya WhatsApp ile resmî bağlantısı yok.</p><p>MIT lisansı yazılım kodunu kapsar. Nunito yazı tipi SIL OFL 1.1 lisanslıdır. Yalnızca kullanma hakkın olan fotoğrafları seç.</p></section>
+<section><h3>Gizlilik</h3><p>Fotoğraf ve yazıların cihazında işlenir. Paketlerin, favorilerin ve dil tercihin bu tarayıcıda, kullandığın adres için saklanır. Uygulama takip yapmaz. Barındırma sağlayıcısı bağlantı bilgilerini işleyebilir.</p></section>
+<section><h3>Hak sahibi bildirimleri</h3><p>Hak sahibi veya temsilcisiysen ilgili içeriği ve hak sahipliğini açıklayan bir e-posta gönderebilirsin. Bildirimleri inceleyip gerektiğinde içeriği düzenler veya kaldırırız.</p><a class="press pink report" href="mailto:kckn34@gmail.com">Telif Hakkı Bildirimi</a></section>
+</template>
+<template id="info-en">
+<p class="intro">Bunmoji is an independent, free, open-source bunny editor made for fun. No registration, ads or payments.</p>
+<section><h3>Artwork and rights</h3><p>The bunny and landscapes were generated with AI for this project. Expressions, patterns and accessories are drawn in your browser. Jerseys use colors and patterns only. Bunmoji has no official affiliation with any club or WhatsApp.</p><p>The MIT license covers the software code. Nunito is licensed under SIL OFL 1.1. Only use photos you have permission to use.</p></section>
+<section><h3>Privacy</h3><p>Photos and captions are processed on your device. Packs, favorites and language are stored in this browser for this site address. The app does not track you. Hosting providers may process connection information.</p></section>
+<section><h3>Rights holder requests</h3><p>If you are a rights holder or authorized representative, email a description of the content and your rights. We will review requests and modify or remove content where appropriate.</p><a class="press pink report" href="mailto:kckn34@gmail.com">Report an IP Concern</a></section>
+</template>
+<div role="status" id="toast"></div>
+<script>
+'use strict';
+const sources=/*IMAGES*/;
+/*APP*/
+</script>
+<!--FONT_LICENSE-->
+</body></html>
