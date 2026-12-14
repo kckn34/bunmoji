@@ -1,6 +1,6 @@
 # Bunmoji
 
-[Web](https://bunmoji-tr.vercel.app) · [Cloudflare Pages](https://bunmoji-tr.pages.dev)
+[Web](https://bunmoji.vercel.app) · [Cloudflare Pages](https://bunmoji.pages.dev)
 
 Ücretsiz, Türkçe ve İngilizce tavşan editörü. One Bun veya Two Buns ile başla. Mimik, tüy rengi, meyve, kıyafet, forma, gözlük, başlık, yazı ve arka plan seç. Paketlerim içinde mimikleri ve favorileri seçip tarayıcıya kaydet. Tek tek indir veya ZIP dosyasını açıp WhatsApp’ta Çıkartmalar → Oluştur ile resimleri ekle. ZIP doğrudan kurulabilen bir WhatsApp paketi değildir.
 
