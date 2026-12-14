@@ -45,11 +45,16 @@ function favoriteRecord(s){
  for(const [i,p] of s.pet.entries()){
   if(!p)return;
   for(const [field,values] of Object.entries(petChoices)){
+   // Older favorites include expressions that are no longer offered.
+   if(field==='face'&&index(p.face,24)&&p.face>=values.length){
+    clean.pet[i].face=({17:10,18:3,19:6,20:15,21:3,22:11,23:6})[p.face]??0;
+    continue
+   }
    if(!index(p[field],values.length))return;
    clean.pet[i][field]=p[field];
   }
  }
- clean.mode=s.mode;
+ clean.mode=s.mode;clean.soft=s.soft!==false;
  clean.bg=s.bg;
  if(typeof s.color==='string'&&/^#[a-f0-9]{6}$/i.test(s.color))clean.color=s.color;
  if(typeof s.text==='string')clean.text=s.text.slice(0,42);

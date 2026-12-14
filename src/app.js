@@ -6,7 +6,7 @@ const groupTitles={face:'Mimikler|Expressions',fur:'Tüy rengi|Fur color',fruit:
 const group=[0,0,0,0,0];
 const kind=()=>groups[tab]?.[group[tab]];
 const blank=()=>Object.fromEntries(Object.keys(petChoices).map(k=>[k,0]));
-const initial=()=>({mode:0,pet:[blank(),{...blank(),face:1,hat:2}],bg:0,color:'#ffd0df',photo:'',text:'',ink:'#ffffff',position:1});
+const initial=()=>({mode:0,soft:true,pet:[blank(),{...blank(),hat:2}],bg:0,color:'#ffd0df',photo:'',text:'',ink:'#ffffff',position:1});
 let language='tr',article='help';
 try{if(localStorage.getItem('bunmoji-lang')==='en')language='en'}catch{}
 let state=initial(),past=[],future=[],favorites=[],tab=0,who=0,page=0,total=1,ready=false;
@@ -62,6 +62,7 @@ function languageUI(){
  document.documentElement.lang=language;
  document.title=t('Bunmoji • Sticker ve profil resmi oluştur|Bunmoji • Sticker and profile picture maker');
  $('#lang').textContent=t('EN|TR');$('#lang').setAttribute('aria-label',t('Switch to English|Türkçeye geç'));
+ $('#look').textContent=t('Doku|Look');
  $('h1').textContent=t('Tavşanını seç|Choose your bun');
  for(const [key,name] of Object.entries({help:'Nasıl kullanılır?|How to use',packs:'Paketlerim|My packs',info:'Proje hakkında|About',favorites:'Favorilerim|Favorites',expand:'Büyüt|Enlarge',undo:'Geri al|Undo',redo:'Yinele|Redo',reset:'Sıfırla|Reset',shuffle:'Rastgele|Shuffle',save:'İndir|Download',sticker:'WhatsApp Sticker'})){
   const el=$(`[data-act="${key}"]`);el.title=t(name);el.setAttribute('aria-label',t(name));
@@ -76,10 +77,11 @@ function refresh(redraw=true){
  if(!state.mode)who=0;
  updatePreview();if(!redraw)return;
  const focus=document.activeElement,restore=focus.matches('#options button,#tabs button,#characters button')?{...focus.dataset}:null;
+ $('#looks').innerHTML=segment('look',[t('Nostaljik|Soft'),t('Net|Sharp')],state.soft?0:1);
  $('#characters').innerHTML=['One Bun','Two Buns'].map((name,i)=>`<button data-act="mode" data-val="${i}" ${selected(state.mode===i)}><canvas width="200" height="145"></canvas>${name}</button>`).join('');
  all('#characters canvas').forEach((el,i)=>{
   const c=el.getContext('2d');
-  for(let j=0;j<=i;j++)at(c,i?j*90:27,i?28:3,i?.11:.145,()=>rabbit(c,{...blank(),face:j,fur:j*2},true))
+  for(let j=0;j<=i;j++)at(c,i?j*90:27,i?28:3,i?.11:.145,()=>rabbit(c,{...blank(),fur:j*2},true))
  });
  $('#tabs').innerHTML=tabs.map(([sym,title],i)=>`<button data-act="tab" data-val="${i}" ${selected(tab===i)}>${icon(sym)}${t(title)}</button>`).join('');
  const box=$('#options');
@@ -120,7 +122,7 @@ function shuffle(s){
  s.bg=[0,2,3,4,5][rand(5)];
  for(let j=0;j<=s.mode;j++){
   const p=s.pet[j];
-  p.face=rand(16);p.fur=rand(8);p.fruit=rand(3)?0:rand(16);
+  p.face=rand(petChoices.face.length);p.fur=rand(8);p.fruit=rand(3)?0:rand(16);
   p.hat=p.fruit||rand(3)===0?0:rand(16);p.glasses=rand(2)?rand(9):0;
   p.shirt=rand(16);p.kit=p.shirt?0:rand(16)
  }
@@ -281,6 +283,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-act]');if(!b||!ready)return;
  const act=b.dataset.act,v=+b.dataset.val;
  switch(act){
+  case 'look':commit(s=>s.soft=v===0);break;
   case 'mode':page=0;who=0;commit(s=>s.mode=v);break;
   case 'who':who=v;page=0;refresh();break;
   case 'tab':tab=v;page=0;refresh();break;
@@ -332,4 +335,5 @@ async function boot(){
  await restoreFavorites();
  await document.fonts.ready;ready=true;languageUI();refresh();miniPreview()
 }
-boot().catch(e=>{console.error(e);notify(t('Görseller yüklenemedi. Sayfayı yenile.|Images could not load. Refresh the page.'))});
+document.querySelector('header').inert=true;
+boot().then(()=>document.querySelector('header').inert=false).catch(e=>{console.error(e);notify(t('Görseller yüklenemedi. Sayfayı yenile.|Images could not load. Refresh the page.'))});

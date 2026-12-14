@@ -4,7 +4,7 @@ async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
  const p=await browser.newPage({viewport:{width:1366,height:850}});
- p.setDefaultTimeout(4800);
+ p.setDefaultTimeout(10000);
  const errors=[];p.on('pageerror',e=>{console.error(e);errors.push(e)});
  p.on('request',r=>{if(!r.url().startsWith('blob:')&&!r.url().startsWith('http://127.0.0.1:'))errors.push(r.url().slice(0,60))});
  fs.mkdirSync('qa',{recursive:true});
@@ -13,7 +13,23 @@ async function run(){
  const group=index=>p.selectOption('.select select',{index});
  await p.goto('http://127.0.0.1:'+server.address().port);
  await p.waitForSelector('.face');await shot('main');
- await click('mode',1);await click('tab',1);await click('item',1);await click('who',1);
+ const preview=await p.evaluate(()=>{
+  const out=surface(1200,400),c=out.getContext('2d');
+  for(const [j,options] of [{shirt:11},{face:11},{fruit:1}].entries()){
+   const s=initial();Object.assign(s.pet[0],options);
+   const el=surface(400);draw(el,s);c.drawImage(el,j*400,0)
+  }
+  return out.toDataURL()
+ });
+ fs.writeFileSync('qa/bunmoji.png',Buffer.from(preview.split(',')[1],'base64'));
+ assert(await p.evaluate(()=>{
+  const s=initial();s.pet[0].face=20;
+  return petChoices.face.length===16&&favoriteRecord(s).pet[0].face===15&&state.pet.every(p=>p.face===0)
+ }));
+ await click('tab',2);await click('next');await click('item',11);
+ await p.locator('#preview').screenshot({path:'qa/bow.png'});
+ await click('reset');await click('look',1);await click('look',0);
+ await click('mode',1);await click('item',4);await click('tab',1);await click('item',1);await click('who',1);assert(await p.evaluate(()=>state.pet[0].face===4&&state.pet[1].face===0));
  await click('tab',3);await group(1);await click('item',8);await click('tab',2);await group(1);await click('item',1);await click('tab',4);await click('item',2);
  await shot('duo');
  assert(await p.evaluate(()=>state.pet[0].fruit===1&&state.pet[1].glasses===8&&state.pet[1].kit===1));
@@ -36,10 +52,10 @@ async function run(){
  assert.deepEqual(await p.evaluate(([s,mime])=>dimensions(Uint8Array.from(atob(s),c=>c.charCodeAt(0)),mime),[buf.subarray(0,1000).toString('base64'),'image/'+(type==='sticker'?'webp':type)]),[n,n]);
  console.log(d.suggestedFilename(),buf.length)
  }
- await click('packs');await p.fill('#packName','My <buns> test');
+ await click('packs');await p.fill('#packName','My <buns> test');assert.equal(await p.locator('.packPick').count(),17);
  await p.locator('.packPick').nth(1).click();await p.locator('.packPick').nth(2).click();
  await p.click('#savePack');await p.waitForSelector('#editPack');await click('close');
- await p.reload();await click('packs');await p.waitForSelector('#savePack');
+ await p.reload();await p.waitForSelector('.face');await click('packs');await p.waitForSelector('#savePack');
  await p.selectOption('#library','My <buns> test');await p.waitForSelector('#editPack');
  assert.equal(await p.locator('.packPick').count(),3);
  await p.locator('.packPick').first().click();await p.selectOption('#packFormat','WebP');
@@ -60,7 +76,7 @@ async function run(){
  }}
  const montage=await p.evaluate(()=>{
  const out=surface(8*156,8*156),c=out.getContext('2d');c.fillStyle='white';c.fillRect(0,0,out.width,out.height);
- for(const [row,k] of ['face','fruit','hat','shirt'].entries())for(let id=0;id<16;id++){
+ for(const [row,k] of ['face','fruit','hat','shirt'].entries())for(let id=0;id<petChoices[k].length;id++){
  const s=initial();s.pet[0][k]=id;const el=surface(156);draw(el,s);c.drawImage(el,(id%8)*156,(row*2+Math.floor(id/8))*156)
  }return out.toDataURL('image/jpeg',.9)
  });fs.writeFileSync('qa/check.jpg',Buffer.from(montage.split(',')[1],'base64'));

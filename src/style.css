@@ -249,3 +249,10 @@ dialog:has(#packs){width:min(590px,95vw)}
 @media(max-width:1000px){.actions{gap:5px}.help span{display:none}}
 @media(max-width:500px){.packGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.favorites span:first-of-type{display:none}.actions{gap:3px}.packActions{gap:5px}.packActions .press{font-size:12px}#packs .packActions select{width:76px;padding:7px 3px}}
 @media(max-width:385px){.favorites{min-width:30px;padding:5px}.brand{font-size:25px}.brand svg{width:28px}.actions{gap:1px}.help{min-width:25px}.help svg{width:20px}#count{padding:1px 2px}}
+
+#look{margin:0 8px 0 auto;font-size:13px}
+#looks .segment button{font-size:13px;height:28px;min-width:46px;padding:0 10px}
+@media(max-width:1070px){#look{display:none}}
+@media(max-width:430px){.top h1{font-size:17px}#looks .segment button{font-size:12px;min-width:35px;padding:0 7px}}
+@media(max-width:350px){.top h1{font-size:15px}}
+@media(min-width:386px) and (max-width:430px){.brand{font-size:29px}.brand svg{width:36px}}

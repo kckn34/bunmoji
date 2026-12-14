@@ -23,6 +23,6 @@ Cloudflare Pages builds main with `node build.mjs` into dist. Vercel runs `node 
 
 ## Credits
 
-MIT for software including portions adapted from [Catmoji](https://github.com/kckn34/catmoji). See LICENSE. Nunito is bundled with its SIL Open Font License in assets/OFL.txt. The bunny and scenery were AI-generated for Bunmoji. The artwork is separate from the code license. Shirt patterns contain no club badges or sponsors. No association with WhatsApp or sports clubs is implied. Only use photos you have permission to use.
+MIT for software including portions adapted from [Catmoji](https://github.com/kckn34/catmoji). See LICENSE. Nunito is bundled with its SIL Open Font License in assets/OFL.txt. The bunny was adapted from a reference using AI. The scenery was AI-generated for Bunmoji. The artwork is separate from the code license. Shirt patterns contain no club badges or sponsors. No association with WhatsApp or sports clubs is implied. Only use photos you have permission to use.
 
 [Privacy](PRIVACY.md) · [Security](SECURITY.md) · [Rights requests](mailto:kckn34@gmail.com)
